@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Zwitch Payment Gateway - Design System
+   Brand Colors: Orange (#FF6600) on Dark backgrounds
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 24 20% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 24 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Zwitch Brand Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(24 100% 50%), hsl(30 100% 60%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0%) 0%, hsl(0 0% 6%) 100%);
+    --gradient-orange-glow: radial-gradient(ellipse at center, hsl(24 100% 50% / 0.15) 0%, transparent 70%);
+    
+    /* Shadow tokens */
+    --shadow-glow: 0 0 40px hsl(24 100% 50% / 0.4);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+    
+    /* Animation tokens */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  .hover-glow {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .orange-glow {
+    background: var(--gradient-orange-glow);
+  }
+}
+
+/* PRD: Accessibility & Performance - Mobile optimizations */
+@layer base {
+  /* Reduce heavy glow effects on mobile for performance + clarity */
+  @media (max-width: 767px) {
+    .orange-glow {
+      opacity: 0.3;
+    }
+    
+    .hover-glow:hover {
+      box-shadow: 0 0 20px hsl(24 100% 50% / 0.25);
+    }
+  }
+  
+  /* PRD: Increase line-height for headline readability */
+  h1 {
+    line-height: 1.1;
+  }
+  
+  @media (max-width: 767px) {
+    h1 {
+      line-height: 1.2;
+    }
+  }
+  
+  /* PRD: Headline readable at 320px width */
+  @media (max-width: 320px) {
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+    }
+  }
+}
+
+/* Smooth animations for form collapse/expand */
+@layer utilities {
+  .animate-in {
+    animation: animate-in 0.3s ease-out;
+  }
+  
+  @keyframes animate-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .slide-in-from-top-1 {
+    --tw-enter-translate-y: -4px;
+  }
+  
+  .slide-in-from-top-2 {
+    --tw-enter-translate-y: -8px;
+  }
+}
